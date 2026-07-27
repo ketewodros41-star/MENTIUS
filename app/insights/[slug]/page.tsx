@@ -103,7 +103,7 @@ export default async function InsightDetailPage({ params }: Props) {
             </p>
           ))}
 
-          <div style={{ margin: "48px 0", padding: "32px 40px", borderLeft: "4px solid var(--text)", background: "var(--surface)", borderRadius: "0 16px 16px 0", border: "1px solid var(--glass-border)", borderLeft: "4px solid var(--text)" }}>
+          <div style={{ margin: "48px 0", padding: "32px 40px", borderLeft: "4px solid var(--text)", background: "var(--surface)", borderRadius: "0 16px 16px 0", border: "1px solid var(--glass-border)" }}>
             <p style={{ fontSize: "20px", fontWeight: 500, color: "var(--text-secondary)", lineHeight: 1.65, margin: 0, fontFamily: "var(--font-playfair)", fontStyle: "italic" }}>
               &ldquo;Technology becomes valuable when it solves real problems. AI should improve operations, not complicate them.&rdquo;
             </p>
