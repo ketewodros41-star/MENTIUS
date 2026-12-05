@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -11,7 +11,28 @@ import { AetherIcon } from "@/components/AetherIcon";
 
 export default function ServicesPage() {
   const [active, setActive] = useState(services[0].id);
+  const explorerRef = useRef<HTMLElement>(null);
   const activeSvc = services.find((s) => s.id === active)!;
+
+  useEffect(() => {
+    const syncHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash && services.some((s) => s.id === hash)) {
+        setActive(hash);
+        setTimeout(() => {
+          explorerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      }
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
+
+  const handleSelectService = (id: string) => {
+    setActive(id);
+    window.history.replaceState(null, "", `${window.location.pathname}#${id}`);
+  };
 
   return (
     <div className="aether-theme">
@@ -47,16 +68,16 @@ export default function ServicesPage() {
           </FadeInUp>
 
           {/* Large Rounded Page Image */}
-          <FadeInUp delay={0.15}>
+          <FadeInUp delay={0.08}>
             <div style={{ position: "relative", width: "100%", height: "480px", borderRadius: "32px", overflow: "hidden", marginTop: "40px", border: "1px solid rgba(6, 28, 21, 0.08)", boxShadow: "0 20px 40px rgba(6, 28, 21, 0.06)" }}>
-              <Image src="/images/Img25_(1).jpg_2K_202607151451.jpeg" alt="Platform operations analytics" fill style={{ objectFit: "cover" }} priority />
+              <Image src="/images/Img25_(1).jpg_2K_202607151451.jpeg" alt="Platform operations analytics" fill sizes="(max-width: 768px) 100vw, 1280px" style={{ objectFit: "cover" }} priority />
             </div>
           </FadeInUp>
         </div>
       </section>
 
       {/* Service Explorer */}
-      <section style={{ padding: "80px 0", borderTop: "1px solid var(--glass-border)" }}>
+      <section ref={explorerRef} id="services-explorer" style={{ padding: "80px 0", borderTop: "1px solid var(--glass-border)", scrollMarginTop: "90px" }}>
         <div className="container">
           <div className="services-layout-grid" style={{ alignItems: "start" }}>
             {/* Sidebar */}
@@ -65,7 +86,7 @@ export default function ServicesPage() {
                 {services.map((svc) => (
                   <button
                     key={svc.id}
-                    onClick={() => setActive(svc.id)}
+                    onClick={() => handleSelectService(svc.id)}
                     className={`aether-sidebar-btn ${active === svc.id ? "active" : ""}`}
                     style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 18px", borderRadius: "100px", fontSize: "15px", fontWeight: 600, cursor: "pointer", fontFamily: "var(--font-jakarta)", textAlign: "left", width: "100%" }}
                   >
@@ -82,10 +103,10 @@ export default function ServicesPage() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={active}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               >
                 <h2 style={{ fontSize: "42px", fontWeight: 600, letterSpacing: "-0.04em", marginBottom: "12px" }}>
                   {activeSvc.headline}

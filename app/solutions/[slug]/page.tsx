@@ -61,7 +61,7 @@ export default async function SolutionDetailPage({ params }: Props) {
 
           {/* Large Rounded Page Image */}
           <div style={{ position: "relative", width: "100%", height: "480px", borderRadius: "32px", overflow: "hidden", marginTop: "40px", border: "1px solid rgba(6, 28, 21, 0.08)", boxShadow: "0 20px 40px rgba(6, 28, 21, 0.06)" }}>
-            <Image src={sol.imagePath} alt={sol.label} fill style={{ objectFit: "cover", objectPosition: "center 20%" }} priority />
+            <Image src={sol.imagePath} alt={sol.label} fill sizes="(max-width: 768px) 100vw, 1280px" style={{ objectFit: "cover", objectPosition: "center 20%" }} priority />
           </div>
 
           <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", marginTop: "40px" }}>

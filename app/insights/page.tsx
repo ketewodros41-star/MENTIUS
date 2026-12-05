@@ -53,9 +53,9 @@ export default function InsightsPage() {
           </FadeInUp>
 
           {/* Large Rounded Page Image */}
-          <FadeInUp delay={0.15}>
+          <FadeInUp delay={0.08}>
             <div style={{ position: "relative", width: "100%", height: "480px", borderRadius: "32px", overflow: "hidden", marginTop: "40px", border: "1px solid rgba(6, 28, 21, 0.08)", boxShadow: "0 20px 40px rgba(6, 28, 21, 0.06)" }}>
-              <Image src="/images/insight-ai-strategy.jpg" alt="Mentius Solutions insights" fill style={{ objectFit: "cover" }} priority />
+              <Image src="/images/insight-ai-strategy.jpg" alt="Mentius Solutions insights" fill sizes="(max-width: 768px) 100vw, 1280px" style={{ objectFit: "cover" }} priority />
             </div>
           </FadeInUp>
         </div>
@@ -100,13 +100,12 @@ export default function InsightsPage() {
           ) : (
             <div className="grid-responsive-3">
               {filtered.map((ins, i) => (
-                <FadeInUp key={ins.id} delay={i * 0.06} style={i === 0 ? { gridColumn: "1 / -1" } : {}}>
+                <div key={ins.id} style={i === 0 ? { gridColumn: "1 / -1" } : {}}>
                   <Link
                     href={`/insights/${ins.slug}`}
                     className={i === 0 ? "case-card-featured-grid aether-card" : "aether-card"}
                     style={{
                       overflow: "hidden",
-                      transition: "all 0.4s ease",
                       display: i === 0 ? undefined : "flex",
                       flexDirection: "column",
                       height: "100%",
@@ -120,7 +119,7 @@ export default function InsightsPage() {
                       borderBottom: i === 0 ? undefined : "1px solid rgba(6, 28, 21, 0.08)",
                       borderRight: i === 0 ? "1px solid rgba(6, 28, 21, 0.08)" : undefined 
                     }}>
-                      <Image src={ins.imagePath || "/images/insight-ai-strategy.jpg"} alt={ins.title} fill style={{ objectFit: "cover" }} />
+                      <Image src={ins.imagePath || "/images/insight-ai-strategy.jpg"} alt={ins.title} fill sizes={i === 0 ? "(max-width: 768px) 100vw, 640px" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"} style={{ objectFit: "cover" }} />
                     </div>
                     <div style={{ padding: i === 0 ? "40px" : "28px", display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "space-between" }}>
                       <div>
@@ -135,7 +134,7 @@ export default function InsightsPage() {
                       </div>
                     </div>
                   </Link>
-                </FadeInUp>
+                </div>
               ))}
             </div>
           )}

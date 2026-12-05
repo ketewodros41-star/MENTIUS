@@ -34,12 +34,13 @@ function HeroSection() {
       {/* Background */}
       <div style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex: 0 }}>
         <Image
-          src="/images/warehouse-sunset-v1.png"
+          src="/images/warehouse-sunset-v1.webp"
           alt="Enterprise technology infrastructure"
           fill
+          sizes="100vw"
           style={{ objectFit: "cover" }}
           priority
-          quality={95}
+          quality={85}
         />
         <div
           style={{
@@ -348,13 +349,13 @@ const serviceGraphics: Record<string, React.ComponentType> = {
 
 // Clean, high-impact display metadata mapping for the cards with cache-busted image paths
 const cardMetadata: Record<string, { tagline: string; cleanTitle: string; image: string }> = {
-  software: { tagline: "SYSTEM ARCHITECTURE", cleanTitle: "Modernizing legacy systems", image: "/images/globe-3d-software-v3.png" },
-  ai: { tagline: "INTELLIGENT SYSTEMS", cleanTitle: "Practical AI solutions", image: "/images/brain-3d-ai-v3.png" },
-  systems: { tagline: "ENTERPRISE ENGINE", cleanTitle: "Unified corporate platforms", image: "/images/geometry-3d-systems-v3.png" },
-  cloud: { tagline: "MISSION CRITICAL", cleanTitle: "Scalable cloud networks", image: "/images/cubes-3d-cloud-v3.png" },
-  security: { tagline: "ZERO TRUST", cleanTitle: "Compliance & active defense", image: "/images/shield-3d-security-v3.png" },
-  data: { tagline: "INTELLIGENCE LAYER", cleanTitle: "Real-time intelligence", image: "/images/magnifier-3d-data-v3.png" },
-  consulting: { tagline: "STRATEGIC ROADMAP", cleanTitle: "Outcome-driven design", image: "/images/target-3d-consulting-v3.png" },
+  software: { tagline: "SYSTEM ARCHITECTURE", cleanTitle: "Modernizing legacy systems", image: "/images/globe-3d-software-v3.webp" },
+  ai: { tagline: "INTELLIGENT SYSTEMS", cleanTitle: "Practical AI solutions", image: "/images/brain-3d-ai-v3.webp" },
+  systems: { tagline: "ENTERPRISE ENGINE", cleanTitle: "Unified corporate platforms", image: "/images/geometry-3d-systems-v3.webp" },
+  cloud: { tagline: "MISSION CRITICAL", cleanTitle: "Scalable cloud networks", image: "/images/cubes-3d-cloud-v3.webp" },
+  security: { tagline: "ZERO TRUST", cleanTitle: "Compliance & active defense", image: "/images/shield-3d-security-v3.webp" },
+  data: { tagline: "INTELLIGENCE LAYER", cleanTitle: "Real-time intelligence", image: "/images/magnifier-3d-data-v3.webp" },
+  consulting: { tagline: "STRATEGIC ROADMAP", cleanTitle: "Outcome-driven design", image: "/images/target-3d-consulting-v3.webp" },
 };
 
 // Colors for the ambient glow spillover that cast realistic light onto the card face (matching asset highlights)
@@ -511,7 +512,6 @@ function CapabilitiesSection() {
                           height: "320px",
                           borderRadius: "50%",
                           background: `radial-gradient(circle, ${themeGlows[svc.id] || "rgba(255,255,255,0.05)"} 0%, rgba(0,0,0,0) 70%)`,
-                          filter: "blur(28px)",
                           zIndex: 1,
                           pointerEvents: "none",
                           top: "50%",
@@ -527,7 +527,7 @@ function CapabilitiesSection() {
                           width={220}
                           height={190}
                           className="aura-3d-image"
-                          quality={95}
+                          quality={85}
                         />
                       </div>
                     )}
@@ -691,10 +691,9 @@ function SolutionsCarousel() {
           }}
           transition={{ type: "spring", stiffness: 120, damping: 24 }}
         >
-          {solutions.map((sol, i) => (
-            <FadeInUp
+          {solutions.map((sol) => (
+            <div
               key={sol.id}
-              delay={i * 0.06}
               className="carousel-responsive-card"
               style={{ position: "relative", height: "460px", overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "end" }}
             >
@@ -704,9 +703,9 @@ function SolutionsCarousel() {
                   src={sol.imagePath}
                   alt={sol.label}
                   fill
+                  sizes="(max-width: 768px) 300px, 420px"
                   className="card-bg-image"
                   style={{ objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)" }}
-                  onError={() => {}}
                 />
                 {/* Gradient Overlay */}
                 <div style={{
@@ -771,7 +770,7 @@ function SolutionsCarousel() {
                   Explore solution <ArrowRight size={14} style={{ transition: "transform 0.3s" }} />
                 </Link>
               </div>
-            </FadeInUp>
+            </div>
           ))}
         </motion.div>
       </div>
@@ -836,10 +835,9 @@ function IndustriesSection() {
         onMouseMove={(e) => { if (!isDragging || !scrollRef.current) return; e.preventDefault(); const x = e.pageX - (scrollRef.current.offsetLeft || 0); scrollRef.current.scrollLeft = scrollLeft - (x - startX) * 1.5; }}
       >
         <div className="carousel-responsive-container" style={{ gap: "24px" }}>
-          {industries.map((ind, i) => (
-            <FadeInUp
+          {industries.map((ind) => (
+            <div
               key={ind.id}
-              delay={i * 0.05}
               className="carousel-responsive-card-ind"
               style={{ position: "relative", height: "440px", overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "end" }}
             >
@@ -850,6 +848,7 @@ function IndustriesSection() {
                     src={ind.imagePath}
                     alt={ind.label}
                     fill
+                    sizes="(max-width: 768px) 300px, 400px"
                     className="card-bg-image"
                     style={{ objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)" }}
                   />
@@ -896,7 +895,7 @@ function IndustriesSection() {
                   </div>
                 </div>
               </Link>
-            </FadeInUp>
+            </div>
           ))}
         </div>
       </div>
@@ -926,6 +925,7 @@ function CaseStudiesSection() {
                     src={cs.imagePath}
                     alt={cs.title}
                     fill
+                    sizes={cs.featured ? "(max-width: 768px) 100vw, 1344px" : "(max-width: 768px) 100vw, 50vw"}
                     className="card-bg-image"
                     style={{ objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)" }}
                   />
@@ -1186,6 +1186,7 @@ function InsightsPreviewSection() {
                   src={featured.imagePath}
                   alt={featured.title}
                   fill
+                  sizes="(max-width: 900px) 100vw, 66vw"
                   className="card-bg-image"
                   style={{ objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)" }}
                 />
@@ -1243,9 +1244,10 @@ function InsightsPreviewSection() {
                   {/* Background Image Container with Hover zoom */}
                   <div className="card-bg-image-wrapper" style={{ position: "absolute", inset: 0, zIndex: 0, overflow: "hidden" }}>
                     <Image
-                      src={item.imagePath || "/images/insight-ai-strategy.png"}
+                      src={item.imagePath || "/images/insight-ai-strategy.jpg"}
                       alt={item.title}
                       fill
+                      sizes="(max-width: 900px) 100vw, 440px"
                       className="card-bg-image"
                       style={{ objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)" }}
                     />

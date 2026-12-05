@@ -89,7 +89,7 @@ export default async function InsightDetailPage({ params }: Props) {
 
           {/* Featured Image */}
           <div style={{ position: "relative", width: "100%", height: "480px", borderRadius: "32px", overflow: "hidden", marginTop: "24px", border: "1px solid rgba(6, 28, 21, 0.08)", boxShadow: "0 20px 40px rgba(6, 28, 21, 0.06)" }}>
-            <Image src={ins.imagePath || "/images/insight-ai-strategy.png"} alt={ins.title} fill style={{ objectFit: "cover" }} />
+            <Image src={ins.imagePath || "/images/insight-ai-strategy.jpg"} alt={ins.title} fill sizes="(max-width: 768px) 100vw, 1280px" style={{ objectFit: "cover" }} priority />
           </div>
         </div>
       </section>

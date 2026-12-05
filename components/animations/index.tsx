@@ -13,7 +13,7 @@ interface FadeInUpProps {
 
 export function FadeInUp({ children, delay = 0, className, style }: FadeInUpProps) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -60px 0px" });
+  const inView = useInView(ref, { once: true, margin: "120px 0px 120px 0px" });
   const [animated, setAnimated] = useState(false);
 
   useEffect(() => {
@@ -25,16 +25,16 @@ export function FadeInUp({ children, delay = 0, className, style }: FadeInUpProp
   useEffect(() => {
     const timer = setTimeout(() => {
       setAnimated(true);
-    }, 1000); // 1-second fallback force show
+    }, 350);
     return () => clearTimeout(timer);
   }, []);
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={animated ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.4, delay: Math.min(delay, 0.18), ease: [0.16, 1, 0.3, 1] }}
       className={className}
       style={style}
     >
@@ -103,7 +103,7 @@ interface WordRevealProps {
 
 export function WordReveal({ text, className, style }: WordRevealProps) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -80px 0px" });
+  const inView = useInView(ref, { once: true, margin: "80px 0px 80px 0px" });
   const [animated, setAnimated] = useState(false);
   const words = text.split(" ");
 
@@ -116,7 +116,7 @@ export function WordReveal({ text, className, style }: WordRevealProps) {
   useEffect(() => {
     const timer = setTimeout(() => {
       setAnimated(true);
-    }, 1000); // 1-second fallback force show
+    }, 400);
     return () => clearTimeout(timer);
   }, []);
 
@@ -126,11 +126,11 @@ export function WordReveal({ text, className, style }: WordRevealProps) {
         <motion.span
           key={i}
           style={{ display: "inline-block", marginRight: "0.25em" }}
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={animated ? { opacity: 1, y: 0 } : {}}
           transition={{
-            duration: 0.6,
-            delay: i * 0.05,
+            duration: 0.4,
+            delay: Math.min(i * 0.03, 0.25),
             ease: [0.16, 1, 0.3, 1],
           }}
         >

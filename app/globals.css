@@ -74,9 +74,10 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
     -webkit-text-size-adjust: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -87,7 +88,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     transition: background 0.3s ease, color 0.3s ease;
   }
 
@@ -938,8 +939,6 @@ body.mobile-nav-open {
   justify-content: space-between;
   overflow: hidden;
   color: #fff;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 @media (max-width: 768px) {
@@ -1087,25 +1086,34 @@ body.mobile-nav-open {
   --menu-view-all: #061C15;
 }
 
-/* Structural layout background for inner pages, applied directly to the body tag using :has selector for robust layout coverage */
+/* Structural layout background for inner pages, GPU-composited fixed layer to avoid per-frame scroll repaints */
 body:has(.aether-theme) {
   min-height: 100vh;
-  /* Dark mode background: glowing amber radial gradient + dotted grid */
-  background-color: #090a0c !important;
-  background-image: 
-    radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.12) 0%, rgba(120, 53, 4, 0.03) 50%, #090a0c 100%),
-    radial-gradient(rgba(245, 158, 11, 0.08) 1.2px, transparent 0) !important;
-  background-size: 100% 100%, 24px 24px !important;
-  background-attachment: fixed !important;
+  background: transparent !important;
 }
 
-[data-theme="light"] body:has(.aether-theme) {
+body:has(.aether-theme)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0);
+  /* Dark mode background: glowing amber radial gradient + dotted grid */
+  background-color: #090a0c;
+  background-image: 
+    radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.12) 0%, rgba(120, 53, 4, 0.03) 50%, #090a0c 100%),
+    radial-gradient(rgba(245, 158, 11, 0.08) 1.2px, transparent 0);
+  background-size: 100% 100%, 24px 24px;
+}
+
+[data-theme="light"] body:has(.aether-theme)::before {
   /* Light mode background: glowing white/gray radial gradient + dotted grid */
-  background-color: #f3f4f6 !important;
+  background-color: #f3f4f6;
   background-image: 
     radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.9) 0%, rgba(243, 244, 246, 0.6) 50%, #e5e7eb 100%),
-    radial-gradient(rgba(15, 23, 42, 0.04) 1.2px, transparent 0) !important;
-  background-size: 100% 100%, 24px 24px !important;
+    radial-gradient(rgba(15, 23, 42, 0.04) 1.2px, transparent 0);
+  background-size: 100% 100%, 24px 24px;
 }
 
 /* Ensure page containers under aether-theme inherit full height and transparent backgrounds */
@@ -1428,10 +1436,8 @@ div.aether-theme, main.aether-theme {
   border-radius: 12px;
   min-width: 140px;
   height: 128px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   font-family: var(--font-jakarta), sans-serif;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   background-color: #0e1813 !important; /* Keep card background dark in both themes to preserve design shape */
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   box-shadow: none;
@@ -1535,11 +1541,9 @@ div.aether-theme, main.aether-theme {
 .aether-card {
   background: var(--surface) !important;
   border: 1px solid var(--glass-border) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
   border-radius: 24px !important;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, background-color 0.3s !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, background-color 0.25s ease !important;
 }
 
 .aether-card:hover {

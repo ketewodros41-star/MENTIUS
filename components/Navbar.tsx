@@ -323,7 +323,7 @@ export function Navbar() {
                       <Link
                         key={item.href}
                         href={item.href}
-                        scroll={false}
+                        scroll={!item.href.startsWith("/industries")}
                         onClick={() => setActiveMenu(null)}
                         style={{
                           display: "flex", alignItems: "flex-start", gap: "14px",
@@ -358,7 +358,7 @@ export function Navbar() {
                 {/* Featured row */}
                 <Link
                   href={megaMenus[activeMenu].featured.href}
-                  scroll={false}
+                  scroll={!megaMenus[activeMenu].featured.href.startsWith("/industries")}
                   onClick={() => setActiveMenu(null)}
                   style={{
                     display: "flex", justifyContent: "space-between", alignItems: "center",

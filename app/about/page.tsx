@@ -67,9 +67,9 @@ export default function AboutPage() {
           </FadeInUp>
 
           {/* Large Rounded Page Image */}
-          <FadeInUp delay={0.15}>
+          <FadeInUp delay={0.08}>
             <div style={{ position: "relative", width: "100%", height: "480px", borderRadius: "32px", overflow: "hidden", marginTop: "40px", border: "1px solid rgba(6, 28, 21, 0.08)", boxShadow: "0 20px 40px rgba(6, 28, 21, 0.06)" }}>
-              <Image src="/images/Img17_(1).jpg_2K_202607151400.jpeg" alt="Mentius Solutions headquarters" fill style={{ objectFit: "cover" }} priority />
+              <Image src="/images/Img17_(1).jpg_2K_202607151400.jpeg" alt="Mentius Solutions headquarters" fill sizes="(max-width: 768px) 100vw, 1280px" style={{ objectFit: "cover" }} priority />
             </div>
           </FadeInUp>
         </div>

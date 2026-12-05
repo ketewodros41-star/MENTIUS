@@ -55,9 +55,9 @@ export default function SolutionsPage() {
           </FadeInUp>
 
           {/* Large Rounded Page Image */}
-          <FadeInUp delay={0.15}>
+          <FadeInUp delay={0.08}>
             <div style={{ position: "relative", width: "100%", height: "480px", borderRadius: "32px", overflow: "hidden", marginTop: "40px", border: "1px solid rgba(6, 28, 21, 0.08)", boxShadow: "0 20px 40px rgba(6, 28, 21, 0.06)" }}>
-              <Image src="/images/erp-platform.png" alt="Enterprise Platform Architecture" fill style={{ objectFit: "cover" }} priority />
+              <Image src="/images/erp-platform.webp" alt="Enterprise Platform Architecture" fill sizes="(max-width: 768px) 100vw, 1280px" style={{ objectFit: "cover" }} priority />
             </div>
           </FadeInUp>
         </div>
@@ -87,14 +87,14 @@ export default function SolutionsPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.2 }}
               className="grid-responsive-3"
             >
-              {filtered.map((sol, i) => (
-                <FadeInUp key={sol.id} delay={i * 0.06}>
+              {filtered.map((sol) => (
+                <div key={sol.id}>
                   <div className="aether-card" style={{ overflow: "hidden", display: "flex", flexDirection: "column", height: "100%" }}>
                     <div style={{ height: "200px", position: "relative", overflow: "hidden", borderBottom: "1px solid rgba(6, 28, 21, 0.08)" }}>
-                      <Image src={sol.imagePath} alt={sol.label} fill style={{ objectFit: "cover" }} />
+                      <Image src={sol.imagePath} alt={sol.label} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" style={{ objectFit: "cover" }} />
                     </div>
                     <div style={{ padding: "28px", display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "space-between" }}>
                       <div>
@@ -128,7 +128,7 @@ export default function SolutionsPage() {
                       </div>
                     </div>
                   </div>
-                </FadeInUp>
+                </div>
               ))}
             </motion.div>
           </AnimatePresence>

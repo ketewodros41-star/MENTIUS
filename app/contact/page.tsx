@@ -122,9 +122,9 @@ export default function ContactPage() {
           </FadeInUp>
 
           {/* Large Rounded Page Image */}
-          <FadeInUp delay={0.15}>
+          <FadeInUp delay={0.08}>
             <div style={{ position: "relative", width: "100%", height: "480px", borderRadius: "32px", overflow: "hidden", marginTop: "40px", border: "1px solid rgba(6, 28, 21, 0.08)", boxShadow: "0 20px 40px rgba(6, 28, 21, 0.06)" }}>
-              <Image src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&h=900&fit=crop" alt="Integrations and consulting pipeline" fill style={{ objectFit: "cover" }} priority />
+              <Image src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&h=900&fit=crop" alt="Integrations and consulting pipeline" fill sizes="(max-width: 768px) 100vw, 1280px" style={{ objectFit: "cover" }} priority />
             </div>
           </FadeInUp>
         </div>

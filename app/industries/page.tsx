@@ -19,32 +19,37 @@ const industryCardMeta: Record<string, { gradient: string; time: string; Icon: t
   hospitality: { gradient: "linear-gradient(135deg, rgba(79,70,229,0.3), rgba(99,102,241,0.1))", time: "16:00", Icon: Bed },
 };
 
-function smoothScrollTo(el: HTMLElement | null) {
-  if (!el) return;
-  const nav = document.querySelector("nav");
-  const navH = nav ? nav.getBoundingClientRect().height : 70;
-  const y = el.getBoundingClientRect().top + window.pageYOffset - navH - 16;
-  window.scrollTo({ top: y, behavior: "smooth" });
-}
-
 function IndustriesContent() {
   const searchParams = useSearchParams();
-  const tabsRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLElement>(null);
   const tabClickRef = useRef(false);
 
   const [active, setActive] = useState(industries[0].id);
   const activeInd = industries.find((i) => i.id === active)!;
 
   useEffect(() => {
-    if (tabClickRef.current) {
-      tabClickRef.current = false;
-      return;
-    }
-    const urlTab = searchParams.get("tab");
-    if (urlTab && industries.some((i) => i.id === urlTab)) {
-      setActive(urlTab);
-      requestAnimationFrame(() => smoothScrollTo(tabsRef.current));
-    }
+    const syncFromUrl = () => {
+      if (tabClickRef.current) {
+        tabClickRef.current = false;
+        return;
+      }
+      const urlTab = searchParams.get("tab");
+      const hashTab = window.location.hash.replace("#", "");
+      const targetTab = (urlTab && industries.some((i) => i.id === urlTab))
+        ? urlTab
+        : (hashTab && industries.some((i) => i.id === hashTab) ? hashTab : null);
+
+      if (targetTab) {
+        setActive(targetTab);
+        setTimeout(() => {
+          tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      }
+    };
+
+    syncFromUrl();
+    window.addEventListener("hashchange", syncFromUrl);
+    return () => window.removeEventListener("hashchange", syncFromUrl);
   }, [searchParams]);
 
   const handleTabClick = (id: string) => {
@@ -53,6 +58,12 @@ function IndustriesContent() {
     const params = new URLSearchParams(window.location.search);
     params.set("tab", id);
     window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
+    if (tabsRef.current) {
+      const top = tabsRef.current.getBoundingClientRect().top;
+      if (top < 70 || top > 240) {
+        tabsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
   };
 
   return (
@@ -80,16 +91,16 @@ function IndustriesContent() {
               </div>
             </div>
           </FadeInUp>
-          <FadeInUp delay={0.15}>
+          <FadeInUp delay={0.08}>
             <div style={{ position: "relative", width: "100%", height: "480px", borderRadius: "32px", overflow: "hidden", marginTop: "40px", border: "1px solid rgba(6, 28, 21, 0.08)", boxShadow: "0 20px 40px rgba(6, 28, 21, 0.06)" }}>
-              <Image src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&h=900&fit=crop" alt="Industries Ecosystem" fill style={{ objectFit: "cover" }} priority />
+              <Image src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&h=900&fit=crop" alt="Industries Ecosystem" fill sizes="(max-width: 768px) 100vw, 1280px" style={{ objectFit: "cover" }} priority />
             </div>
           </FadeInUp>
         </div>
       </section>
 
       {/* Industry Navigation - Glassmorphic */}
-      <section ref={tabsRef} id="industry-tabs" style={{ background: "transparent", padding: "24px 0 32px" }}>
+      <section ref={tabsRef} id="industry-tabs" style={{ background: "transparent", padding: "24px 0 32px", scrollMarginTop: "90px" }}>
         <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "12px 2.5rem", overflowX: "auto", WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}>
           <div style={{ display: "flex", gap: "48px", minWidth: "max-content", alignItems: "center" }}>
             {industries.map((ind) => {
@@ -126,15 +137,15 @@ function IndustriesContent() {
         <div className="container">
           <motion.div
             key={active}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="grid-responsive-2"
             style={{ gap: "48px", alignItems: "start" }}
           >
             <div>
               <div style={{ borderRadius: "24px", overflow: "hidden", border: "1px solid rgba(6, 28, 21, 0.08)", marginBottom: "32px", position: "relative", height: "340px", boxShadow: "0 10px 20px rgba(6, 28, 21, 0.04)" }}>
-                <Image src={activeInd.imagePath} alt={activeInd.label} fill style={{ objectFit: "cover" }} />
+                <Image src={activeInd.imagePath} alt={activeInd.label} fill sizes="(max-width: 768px) 100vw, 600px" style={{ objectFit: "cover" }} />
               </div>
               <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px" }}>Expected Outcomes</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
