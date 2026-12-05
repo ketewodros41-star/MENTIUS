@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Negad Mind — Enterprise Technology Partner",
-  description: "Negad Mind is an enterprise technology company that governments and enterprises hire when technology becomes mission-critical.",
+  title: "About Mentius Solutions — Enterprise Technology Partner",
+  description: "Mentius Solutions is an enterprise technology company that governments and enterprises hire when technology becomes mission-critical.",
 };
 
 export default function AboutLayout({

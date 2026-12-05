@@ -44,11 +44,11 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Negad Mind — Enterprise Technology & Digital Transformation",
-    template: "%s | Negad Mind",
+    default: "Mentius Solutions — Enterprise Technology & Digital Transformation",
+    template: "%s | Mentius Solutions",
   },
   description:
-    "Negad Mind builds mission-critical technology infrastructure for governments, enterprises, universities, hospitals, and NGOs worldwide.",
+    "Mentius Solutions builds mission-critical technology infrastructure for governments, enterprises, universities, hospitals, and NGOs worldwide.",
   keywords: [
     "enterprise software",
     "digital transformation",
@@ -59,20 +59,20 @@ export const metadata: Metadata = {
     "cloud infrastructure",
     "cybersecurity",
   ],
-  authors: [{ name: "Negad Mind" }],
-  creator: "Negad Mind",
+  authors: [{ name: "Mentius Solutions" }],
+  creator: "Mentius Solutions",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://negadmind.com",
-    siteName: "Negad Mind",
-    title: "Negad Mind — Enterprise Technology & Digital Transformation",
+    url: "https://mentiussolutions.com",
+    siteName: "Mentius Solutions",
+    title: "Mentius Solutions — Enterprise Technology & Digital Transformation",
     description:
       "Mission-critical technology infrastructure for the world's most important organizations.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Negad Mind — Enterprise Technology & Digital Transformation",
+    title: "Mentius Solutions — Enterprise Technology & Digital Transformation",
     description:
       "Mission-critical technology infrastructure for the world's most important organizations.",
   },

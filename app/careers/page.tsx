@@ -41,7 +41,7 @@ export default function CareersPage() {
       <section style={{ paddingTop: "150px", paddingBottom: "60px" }}>
         <div className="container">
           <FadeInUp>
-            <div className="aether-hero-meta">Careers at Negad Mind</div>
+            <div className="aether-hero-meta">Careers at Mentius Solutions</div>
             <h1 className="aether-display-lg" style={{ marginBottom: "28px" }}>
               Manifesto
             </h1>
@@ -71,7 +71,7 @@ export default function CareersPage() {
           {/* Large Rounded Page Image */}
           <FadeInUp delay={0.15}>
             <div style={{ position: "relative", width: "100%", height: "480px", borderRadius: "32px", overflow: "hidden", marginTop: "40px", border: "1px solid rgba(6, 28, 21, 0.08)", boxShadow: "0 20px 40px rgba(6, 28, 21, 0.06)" }}>
-              <Image src="/images/careers-culture.png" alt="Negad Mind team culture" fill style={{ objectFit: "cover" }} priority />
+              <Image src="/images/careers-culture.png" alt="Mentius Solutions team culture" fill style={{ objectFit: "cover" }} priority />
             </div>
           </FadeInUp>
         </div>
@@ -81,7 +81,7 @@ export default function CareersPage() {
       <section style={{ padding: "80px 0" }}>
         <div className="container">
           <FadeInUp style={{ marginBottom: "50px" }}>
-            <span className="badge" style={{ marginBottom: "16px" }}>Why Negad Mind</span>
+            <span className="badge" style={{ marginBottom: "16px" }}>Why Mentius Solutions</span>
             <h2 className="section-title">A place where your work moves institutions.</h2>
           </FadeInUp>
           <div className="grid-responsive-3">

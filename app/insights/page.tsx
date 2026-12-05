@@ -55,7 +55,7 @@ export default function InsightsPage() {
           {/* Large Rounded Page Image */}
           <FadeInUp delay={0.15}>
             <div style={{ position: "relative", width: "100%", height: "480px", borderRadius: "32px", overflow: "hidden", marginTop: "40px", border: "1px solid rgba(6, 28, 21, 0.08)", boxShadow: "0 20px 40px rgba(6, 28, 21, 0.06)" }}>
-              <Image src="/images/insight-ai-strategy.jpg" alt="Negad Mind insights" fill style={{ objectFit: "cover" }} priority />
+              <Image src="/images/insight-ai-strategy.jpg" alt="Mentius Solutions insights" fill style={{ objectFit: "cover" }} priority />
             </div>
           </FadeInUp>
         </div>

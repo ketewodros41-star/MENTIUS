@@ -1,6 +1,6 @@
-# NEGADMIND — High-Fidelity Enterprise Solutions Portal
+# MENTIUS SOLUTIONS — High-Fidelity Enterprise Solutions Portal
 
-NEGADMIND is a premium, mission-critical digital enterprise consulting and software platform. Built for global scaling and high-performance, it acts as a centralized directory for advanced services, enterprise product solutions, custom industry ecosystems, quantitative ROI analysis tools, and technical insights.
+MENTIUS SOLUTIONS is a premium, mission-critical digital enterprise consulting and software platform. Built for global scaling and high-performance, it acts as a centralized directory for advanced services, enterprise product solutions, custom industry ecosystems, quantitative ROI analysis tools, and technical insights.
 
 ---
 

@@ -15,13 +15,13 @@ const values = [
 ];
 
 const timeline = [
-  { year: "2010", title: "Founded in Addis Ababa", desc: "Negad Mind established as a software consultancy, focusing on custom enterprise applications for local businesses." },
+  { year: "2010", title: "Founded in Addis Ababa", desc: "Mentius Solutions established as a software consultancy, focusing on custom enterprise applications for local businesses." },
   { year: "2013", title: "First Government Contract", desc: "Delivered a citizen services platform for a regional government agency, marking our entry into public sector technology." },
   { year: "2016", title: "Healthcare Expansion", desc: "Launched our hospital management system used across 15+ clinics, establishing our healthcare technology practice." },
   { year: "2018", title: "AI Practice Launched", desc: "Formed a dedicated AI & automation team, delivering our first machine learning systems for logistics and agriculture clients." },
   { year: "2020", title: "International Projects", desc: "Expanded beyond Ethiopia to work with NGOs, governments, and enterprises across East Africa and the Middle East." },
   { year: "2023", title: "Enterprise Platform Suite", desc: "Released our comprehensive ERP, CRM, and Analytics platforms — now serving 500+ enterprise clients." },
-  { year: "2026", title: "AI Agent Platform", desc: "Launched Negad AI — an autonomous agent platform enabling organizations to automate complex operational workflows." },
+  { year: "2026", title: "AI Agent Platform", desc: "Launched Mentius AI — an autonomous agent platform enabling organizations to automate complex operational workflows." },
 ];
 
 const methodology = [
@@ -39,7 +39,7 @@ export default function AboutPage() {
       <section style={{ paddingTop: "150px", paddingBottom: "60px" }}>
         <div className="container">
           <FadeInUp>
-            <div className="aether-hero-meta">About Negad Mind</div>
+            <div className="aether-hero-meta">About Mentius Solutions</div>
             <h1 className="aether-display-lg" style={{ marginBottom: "28px" }}>
               Convergence
             </h1>
@@ -69,7 +69,7 @@ export default function AboutPage() {
           {/* Large Rounded Page Image */}
           <FadeInUp delay={0.15}>
             <div style={{ position: "relative", width: "100%", height: "480px", borderRadius: "32px", overflow: "hidden", marginTop: "40px", border: "1px solid rgba(6, 28, 21, 0.08)", boxShadow: "0 20px 40px rgba(6, 28, 21, 0.06)" }}>
-              <Image src="/images/Img17_(1).jpg_2K_202607151400.jpeg" alt="Negad Mind headquarters" fill style={{ objectFit: "cover" }} priority />
+              <Image src="/images/Img17_(1).jpg_2K_202607151400.jpeg" alt="Mentius Solutions headquarters" fill style={{ objectFit: "cover" }} priority />
             </div>
           </FadeInUp>
         </div>
@@ -85,7 +85,7 @@ export default function AboutPage() {
                 Technology should move organizations forward, not hold them back.
               </h2>
               <p style={{ fontSize: "17px", color: "var(--text-muted)", lineHeight: 1.8 }}>
-                Negad Mind exists to build the technology infrastructure that enables governments to serve citizens, hospitals to save lives, universities to educate the next generation, and enterprises to operate at their full potential.
+                Mentius Solutions exists to build the technology infrastructure that enables governments to serve citizens, hospitals to save lives, universities to educate the next generation, and enterprises to operate at their full potential.
               </p>
             </FadeInUp>
             <FadeInUp delay={0.15}>

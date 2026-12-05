@@ -138,14 +138,15 @@ export function Navbar() {
           <Link
             href="/"
             style={{
-              fontSize: "22px",
+              fontSize: "clamp(18px, 4.5vw, 22px)",
               fontWeight: 600,
               letterSpacing: "-0.03em",
+              whiteSpace: "nowrap",
               color: isBgDark ? "#ffffff" : "var(--text)",
               transition: "color 0.3s",
             }}
           >
-            NEGAD<span style={{ color: isBgDark ? "rgba(255, 255, 255, 0.55)" : "var(--text-muted)", transition: "color 0.3s" }}>MIND</span>
+            MENTIUS <span style={{ color: isBgDark ? "rgba(255, 255, 255, 0.55)" : "var(--text-muted)", transition: "color 0.3s" }}>SOLUTIONS</span>
           </Link>
 
           {/* Center nav — desktop */}

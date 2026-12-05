@@ -65,7 +65,7 @@ export function Footer() {
                 marginBottom: "16px",
               }}
             >
-              NEGAD<span style={{ color: "var(--text-muted)" }}>MIND</span>
+              MENTIUS <span style={{ color: "var(--text-muted)" }}>SOLUTIONS</span>
             </Link>
             <p
               style={{
@@ -82,7 +82,7 @@ export function Footer() {
               {[
                 { icon: Globe, href: "https://linkedin.com", label: "LinkedIn" },
                 { icon: ExternalLink, href: "https://twitter.com", label: "Twitter" },
-                { icon: Mail, href: "mailto:hello@negadmind.com", label: "Email" },
+                { icon: Mail, href: "mailto:hello@mentiussolutions.com", label: "Email" },
               ].map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
@@ -212,7 +212,7 @@ export function Footer() {
             gap: "16px",
           }}
         >
-          <span>© {new Date().getFullYear()} Negad Mind. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Mentius Solutions. All rights reserved.</span>
           <div style={{ display: "flex", gap: "24px" }}>
             <Link href="/privacy" style={{ transition: "color 0.3s" }}>Privacy Policy</Link>
             <Link href="/terms" style={{ transition: "color 0.3s" }}>Terms of Service</Link>

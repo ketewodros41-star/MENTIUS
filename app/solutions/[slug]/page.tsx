@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
   const sol = solutions.find((s) => s.slug === slug);
   if (!sol) return {};
   return {
-    title: `${sol.label} | Negad Mind Solutions`,
+    title: `${sol.label} | Mentius Solutions`,
     description: sol.description,
   };
 }

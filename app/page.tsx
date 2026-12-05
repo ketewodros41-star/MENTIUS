@@ -1297,7 +1297,7 @@ function FinalCTA() {
             Ready to build what&apos;s next?
           </h2>
           <p style={{ fontSize: "18px", color: "var(--text-secondary)", marginBottom: "48px", maxWidth: "580px", margin: "0 auto 48px" }}>
-            Let&apos;s discuss how Negad Mind can help your organization achieve its technology objectives.
+            Let&apos;s discuss how Mentius Solutions can help your organization achieve its technology objectives.
           </p>
           <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
             <Link href="/contact" className="btn btn-primary btn-lg">
@@ -1306,7 +1306,7 @@ function FinalCTA() {
             <Link href="/contact" className="btn btn-lg">
               Submit an RFP
             </Link>
-            <a href="mailto:hello@negadmind.com" className="btn btn-ghost btn-lg">
+            <a href="mailto:hello@mentiussolutions.com" className="btn btn-ghost btn-lg">
               Send an Inquiry
             </a>
           </div>

@@ -1,5 +1,5 @@
 // ============================================================
-// NEGAD MIND — Central Data Layer
+// MENTIUS SOLUTIONS — Central Data Layer
 // All static content: services, solutions, industries, insights
 // ============================================================
 
@@ -351,7 +351,7 @@ export const insights = [
     title: "Why Most AI Initiatives Fail and How to Build One That Succeeds",
     excerpt: "An examination of why 70% of enterprise AI projects never reach production, and a framework for building AI capabilities that deliver measurable business outcomes.",
     readTime: "15 min",
-    author: "Negad Mind Research",
+    author: "Mentius Solutions Research",
     featured: true,
     imagePath: "/images/insight-ai-strategy.jpg",
   },
@@ -389,17 +389,17 @@ export const insights = [
 
 export const testimonials = [
   {
-    quote: "Negad Mind didn't just build us a platform — they transformed how we deliver healthcare to millions of citizens. Their understanding of both technology and our mission made them a true partner.",
+    quote: "Mentius Solutions didn't just build us a platform — they transformed how we deliver healthcare to millions of citizens. Their understanding of both technology and our mission made them a true partner.",
     name: "Dr. Sarah Al-Hassan",
     title: "CTO, National Health Authority",
   },
   {
-    quote: "The level of engineering rigor and strategic thinking Negad Mind brought to our digital transformation was exceptional. They operate at a level we haven't seen from other firms.",
+    quote: "The level of engineering rigor and strategic thinking Mentius Solutions brought to our digital transformation was exceptional. They operate at a level we haven't seen from other firms.",
     name: "James Okonkwo",
     title: "VP Engineering, Pan-African Bank",
   },
   {
-    quote: "From legacy systems to a cloud-native infrastructure in 14 months. Negad Mind delivered on time, on budget, and exceeded every benchmark we set.",
+    quote: "From legacy systems to a cloud-native infrastructure in 14 months. Mentius Solutions delivered on time, on budget, and exceeded every benchmark we set.",
     name: "Maria Torres",
     title: "Director of IT, Global Logistics Corp",
   },

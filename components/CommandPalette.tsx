@@ -24,7 +24,7 @@ const searchItems = [
   { icon: Building2, label: "Government Industry", sub: "Industry", href: "/industries#government" },
   { icon: Lightbulb, label: "Why Most AI Initiatives Fail", sub: "Insight", href: "/insights/why-most-ai-initiatives-fail" },
   { icon: Lightbulb, label: "Enterprise Cloud Migration Guide", sub: "Insight", href: "/insights/enterprise-guide-cloud-migration" },
-  { icon: BookOpen, label: "About Negad Mind", sub: "Company", href: "/about" },
+  { icon: BookOpen, label: "About Mentius Solutions", sub: "Company", href: "/about" },
   { icon: BookOpen, label: "Book a Consultation", sub: "Contact", href: "/contact" },
   { icon: BookOpen, label: "ROI Calculator", sub: "Tool", href: "/roi-calculator" },
   { icon: BookOpen, label: "AI Readiness Assessment", sub: "Tool", href: "/ai-readiness" },
