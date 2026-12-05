@@ -134,11 +134,17 @@ export default async function InsightDetailPage({ params }: Props) {
               var article = document.querySelector('.article-body');
               var bar = document.getElementById('reading-progress');
               if (!article || !bar) return;
+              var ticking = false;
               window.addEventListener('scroll', function() {
-                var rect = article.getBoundingClientRect();
-                var pct = Math.min(100, Math.max(0, (-rect.top / (rect.height - window.innerHeight)) * 100));
-                bar.style.width = pct + '%';
-              });
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(function() {
+                  var rect = article.getBoundingClientRect();
+                  var pct = Math.min(100, Math.max(0, (-rect.top / (rect.height - window.innerHeight)) * 100));
+                  bar.style.width = pct + '%';
+                  ticking = false;
+                });
+              }, { passive: true });
             })();
           `,
         }}

@@ -73,7 +73,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 90px;
     -webkit-text-size-adjust: 100%;
     max-width: 100%;
@@ -89,7 +88,6 @@
     -moz-osx-font-smoothing: grayscale;
     max-width: 100%;
     overflow-x: clip;
-    transition: background 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
@@ -166,9 +164,9 @@
 
 /* ── GLASS ────────────────────────────────────────── */
 .glass {
-  background: var(--surface);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(16, 18, 22, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--glass-border);
   border-radius: 16px;
 }
@@ -415,6 +413,17 @@
 }
 
 /* ── SCROLL REVEAL ────────────────────────────────── */
+.fade-in-up {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -739,7 +748,6 @@ body.mobile-nav-open {
 
 .hero-strategy-card {
   display: block;
-  animation: float-strategy 6s ease-in-out infinite;
 }
 
 @media (max-width: 1100px) {
@@ -888,7 +896,7 @@ body.mobile-nav-open {
   width: 100%;
   height: 540px;
   margin-top: 60px;
-  perspective: 1200px;
+  contain: layout style;
 }
 
 @media (max-width: 768px) {
@@ -909,14 +917,13 @@ body.mobile-nav-open {
   padding: 1.2px; /* Hairline border */
   border-radius: 20px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 100%);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 40px 0px rgba(245, 158, 11, 0.04);
-  transition: box-shadow 0.3s ease;
+  box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.55);
+  transition: box-shadow 0.25s ease;
   cursor: pointer;
-  transform-style: preserve-3d;
 }
 
 .aura-card-shell:hover {
-  box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.75), 0 0 50px 0px rgba(245, 158, 11, 0.15), 0 0 12px 0px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.7), 0 0 20px 0px rgba(245, 158, 11, 0.14);
 }
 
 @media (max-width: 768px) {
@@ -1034,7 +1041,7 @@ body.mobile-nav-open {
   --font: var(--font-jakarta), sans-serif;
 
   /* Navbar and Menu styles */
-  --nav-bg: rgba(10, 10, 10, 0.85);
+  --nav-bg: rgba(10, 10, 10, 0.96);
   --nav-border: rgba(255, 255, 255, 0.08);
   --menu-bg: rgba(10, 10, 10, 0.95);
   --menu-shadow: rgba(0, 0, 0, 0.6);
@@ -1069,7 +1076,7 @@ body.mobile-nav-open {
   --selection: rgba(122, 168, 151, 0.25);
 
   /* Navbar and Menu Aether styles */
-  --nav-bg: rgba(232, 247, 242, 0.85);
+  --nav-bg: rgba(232, 247, 242, 0.96);
   --nav-border: rgba(6, 28, 21, 0.08);
   --menu-bg: rgba(232, 247, 242, 0.95);
   --menu-shadow: rgba(6, 28, 21, 0.15);
@@ -1086,41 +1093,24 @@ body.mobile-nav-open {
   --menu-view-all: #061C15;
 }
 
-/* Structural layout background for inner pages, GPU-composited fixed layer to avoid per-frame scroll repaints */
-body:has(.aether-theme) {
+/* Ensure page containers under aether-theme render their background without :has() or fixed overdraw */
+div.aether-theme, main.aether-theme {
   min-height: 100vh;
-  background: transparent !important;
-}
-
-body:has(.aether-theme)::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  transform: translateZ(0);
-  /* Dark mode background: glowing amber radial gradient + dotted grid */
   background-color: #090a0c;
   background-image: 
-    radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.12) 0%, rgba(120, 53, 4, 0.03) 50%, #090a0c 100%),
+    radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.10) 0%, rgba(120, 53, 4, 0.03) 50%, #090a0c 100%),
     radial-gradient(rgba(245, 158, 11, 0.08) 1.2px, transparent 0);
   background-size: 100% 100%, 24px 24px;
+  padding-bottom: 120px;
 }
 
-[data-theme="light"] body:has(.aether-theme)::before {
-  /* Light mode background: glowing white/gray radial gradient + dotted grid */
+[data-theme="light"] div.aether-theme,
+[data-theme="light"] main.aether-theme {
   background-color: #f3f4f6;
   background-image: 
     radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.9) 0%, rgba(243, 244, 246, 0.6) 50%, #e5e7eb 100%),
     radial-gradient(rgba(15, 23, 42, 0.04) 1.2px, transparent 0);
   background-size: 100% 100%, 24px 24px;
-}
-
-/* Ensure page containers under aether-theme inherit full height and transparent backgrounds */
-div.aether-theme, main.aether-theme {
-  min-height: 100vh;
-  background: transparent !important;
-  padding-bottom: 120px;
 }
 
 /* Light mode overrides for the homepage Capabilities Map section (aura-section) to match the screenshots */
@@ -1310,8 +1300,6 @@ div.aether-theme, main.aether-theme {
 /* Sticky insights filter bar */
 .aether-sticky-filter-bar {
   background: var(--nav-bg) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--glass-border) !important;
 }
 

@@ -118,11 +118,10 @@ export function Navbar() {
           left: 0,
           right: 0,
           zIndex: 1010,
-          padding: scrolled ? "10px 0" : "18px 0",
+          padding: "14px 0",
           background: scrolled ? "var(--nav-bg)" : "transparent",
-          backdropFilter: scrolled ? "blur(24px)" : "none",
-          borderBottom: scrolled ? "1px solid var(--nav-border)" : "none",
-          transition: "padding 0.4s ease, background 0.4s ease, backdrop-filter 0.4s ease, border-bottom 0.4s ease",
+          borderBottom: scrolled ? "1px solid var(--nav-border)" : "1px solid transparent",
+          transition: "background 0.25s ease, border-color 0.25s ease",
         }}
         onMouseLeave={() => setActiveMenu(null)}
       >

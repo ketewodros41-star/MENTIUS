@@ -3,32 +3,107 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, CheckCircle2, TrendingUp, Code2, Cpu, Building2, Cloud, Shield, BarChart3, BookOpen, Clock, Briefcase, Sparkles } from "lucide-react";
-import { FadeInUp, CountUp, WordReveal } from "@/components/animations";
+import { FadeInUp, CountUp } from "@/components/animations";
 import { services, solutions, industries, caseStudies, testimonials, insights } from "@/lib/data";
 import { AetherIcon } from "@/components/AetherIcon";
 
-// ── SECTION: HERO ──────────────────────────────────────────────
-function HeroSection() {
+const heroCapabilities = [
+  { label: "Custom Software", badge: "Enterprise" },
+  { label: "AI Systems", badge: "Intelligent" },
+  { label: "ERP Platforms", badge: "Integrated" },
+  { label: "Mobile Apps", badge: "Cross-platform" },
+  { label: "Cloud Systems", badge: "Scalable" },
+  { label: "Data Platforms", badge: "Analytics" },
+  { label: "Digital Transformation", badge: "Strategic" },
+];
+
+function HeroCapabilitiesCard() {
   const [currentLine, setCurrentLine] = useState(0);
-  const capabilities = [
-    { label: "Custom Software", badge: "Enterprise" },
-    { label: "AI Systems", badge: "Intelligent" },
-    { label: "ERP Platforms", badge: "Integrated" },
-    { label: "Mobile Apps", badge: "Cross-platform" },
-    { label: "Cloud Systems", badge: "Scalable" },
-    { label: "Data Platforms", badge: "Analytics" },
-    { label: "Digital Transformation", badge: "Strategic" },
-  ];
 
   useEffect(() => {
     const id = setInterval(() => {
-      setCurrentLine((p) => (p + 1) % capabilities.length);
-    }, 2000);
+      setCurrentLine((p) => (p + 1) % heroCapabilities.length);
+    }, 2400);
     return () => clearInterval(id);
-  }, [capabilities.length]);
+  }, []);
 
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 24 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      className="glass hero-strategy-card"
+      style={{ padding: "32px" }}
+    >
+      <div style={{ fontSize: "12px", fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.35)", marginBottom: "20px" }}>
+        What We Build
+      </div>
+      {heroCapabilities.map((cap, i) => (
+        <div
+          key={cap.label}
+          style={{
+            position: "relative",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            padding: "12px 16px",
+            margin: "2px -16px",
+            borderRadius: "8px",
+          }}
+        >
+          {i === currentLine && (
+            <motion.div
+              layoutId="hero-active-pill"
+              style={{
+                position: "absolute",
+                inset: 0,
+                borderRadius: "8px",
+                background: "rgba(255, 255, 255, 0.08)",
+                borderLeft: "3px solid #ffffff",
+                zIndex: 0,
+              }}
+              transition={{ type: "spring", stiffness: 380, damping: 30 }}
+            />
+          )}
+
+          <span
+            style={{
+              position: "relative",
+              zIndex: 1,
+              fontSize: "15px",
+              color: "#ffffff",
+              fontWeight: i === currentLine ? 500 : 400,
+              opacity: i === currentLine ? 1 : 0.75,
+              transition: "opacity 0.25s",
+            }}
+          >
+            {cap.label}
+          </span>
+          <span
+            className="badge"
+            style={{
+              position: "relative",
+              zIndex: 1,
+              fontSize: "11px",
+              color: i === currentLine ? "#ffffff" : "rgba(255, 255, 255, 0.7)",
+              background: "rgba(255, 255, 255, 0.08)",
+              borderColor: "rgba(255, 255, 255, 0.12)",
+              opacity: i === currentLine ? 1 : 0.8,
+              transition: "color 0.25s, opacity 0.25s",
+            }}
+          >
+            {cap.badge}
+          </span>
+        </div>
+      ))}
+    </motion.div>
+  );
+}
+
+// ── SECTION: HERO ──────────────────────────────────────────────
+function HeroSection() {
   return (
     <section className="hero-section">
       {/* Background */}
@@ -126,76 +201,7 @@ function HeroSection() {
         </div>
 
         {/* Right — glass strategy card */}
-        <motion.div
-          initial={{ opacity: 0, x: 32 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="glass hero-strategy-card"
-          style={{ padding: "32px", animationDuration: "6s" }}
-        >
-          <div style={{ fontSize: "12px", fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.35)", marginBottom: "20px" }}>
-            What We Build
-          </div>
-          {capabilities.map((cap, i) => (
-            <div
-              key={cap.label}
-              style={{
-                position: "relative",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                padding: "12px 16px",
-                margin: "2px -16px",
-                borderRadius: "8px",
-              }}
-            >
-              {/* Sliding Highlight Pill */}
-              {i === currentLine && (
-                <motion.div
-                  layoutId="hero-active-pill"
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    borderRadius: "8px",
-                    background: "rgba(255, 255, 255, 0.08)",
-                    borderLeft: "3px solid #ffffff",
-                    zIndex: 0,
-                  }}
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
-              
-              <span
-                style={{
-                  position: "relative",
-                  zIndex: 1,
-                  fontSize: "15px",
-                  color: "#ffffff",
-                  fontWeight: i === currentLine ? 500 : 400,
-                  opacity: i === currentLine ? 1 : 0.75,
-                  transition: "opacity 0.3s, font-weight 0.3s",
-                }}
-              >
-                {cap.label}
-              </span>
-              <span
-                className="badge"
-                style={{
-                  position: "relative",
-                  zIndex: 1,
-                  fontSize: "11px",
-                  color: i === currentLine ? "#ffffff" : "rgba(255, 255, 255, 0.7)",
-                  background: "rgba(255, 255, 255, 0.08)",
-                  borderColor: "rgba(255, 255, 255, 0.12)",
-                  opacity: i === currentLine ? 1 : 0.8,
-                  transition: "color 0.3s, opacity 0.3s",
-                }}
-              >
-                {cap.badge}
-              </span>
-            </div>
-          ))}
-        </motion.div>
+        <HeroCapabilitiesCard />
       </div>
     </section>
   );

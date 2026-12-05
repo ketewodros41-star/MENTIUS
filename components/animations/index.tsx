@@ -3,6 +3,26 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
+// Shared IntersectionObserver for all FadeInUp elements (zero per-card JS animation loops)
+let sharedObserver: IntersectionObserver | null = null;
+function getFadeObserver(): IntersectionObserver | null {
+  if (typeof window === "undefined" || !("IntersectionObserver" in window)) return null;
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "160px 0px 160px 0px", threshold: 0.01 }
+    );
+  }
+  return sharedObserver;
+}
+
 // ── FadeInUp ───────────────────────────────────────
 interface FadeInUpProps {
   children: React.ReactNode;
@@ -12,34 +32,35 @@ interface FadeInUpProps {
 }
 
 export function FadeInUp({ children, delay = 0, className, style }: FadeInUpProps) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "120px 0px 120px 0px" });
-  const [animated, setAnimated] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (inView) {
-      setAnimated(true);
+    const el = ref.current;
+    if (!el) return;
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 160) {
+      el.classList.add("is-visible");
+      return;
     }
-  }, [inView]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setAnimated(true);
-    }, 350);
-    return () => clearTimeout(timer);
+    const obs = getFadeObserver();
+    if (!obs) {
+      el.classList.add("is-visible");
+      return;
+    }
+    obs.observe(el);
+    return () => obs.unobserve(el);
   }, []);
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial={{ opacity: 0, y: 12 }}
-      animate={animated ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.4, delay: Math.min(delay, 0.18), ease: [0.16, 1, 0.3, 1] }}
-      className={className}
-      style={style}
+      className={className ? `fade-in-up ${className}` : "fade-in-up"}
+      style={delay ? { ...style, transitionDelay: `${Math.min(delay, 0.16)}s` } : style}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
